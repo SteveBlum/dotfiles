@@ -270,9 +270,27 @@ hl.bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl play-pause"), { locked = tr
 hl.bind("XF86AudioPlay", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
 hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"), { locked = true })
 
--- TODO: manual review — top-level key 'suppress_event = maximize' has no enclosing section
+hl.window_rule({
+    name  = "suppress-maximize-events",
+    match = { class = ".*" },
 
--- TODO: manual review — top-level key 'no_focus = true' has no enclosing section
+    suppress_event = "maximize",
+})
+
+hl.window_rule({
+    name  = "fix-xwayland-drags",
+    match = {
+        class      = "^$",
+        title      = "^$",
+        xwayland   = true,
+        float      = true,
+        fullscreen = false,
+        pin        = false,
+    },
+
+    no_focus = true,
+})
+
 hl.config({
     general = {
         gaps_in = 5,
