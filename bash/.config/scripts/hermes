@@ -38,35 +38,15 @@ invoke_compose() {
     docker compose -f "$compose_file" "$@"
 }
 
-ensure_config_files() {
-    mkdir -p "$HOME/.hermes"
-    cp -n "$HOME/.config/hermes/config.yaml" "$HOME/.hermes/config.yaml"
-    cp -n "$HOME/.config/hermes/SOUL.md" "$HOME/.hermes/SOUL.md"
-}
-
-sync_config_back() {
-    for f in config.yaml SOUL.md; do
-        src="$HOME/.hermes/$f"
-        dest="$HOME/.config/hermes/$f"
-        if [ -f "$src" ] && [ -e "$dest" ]; then
-            cp "$src" "$dest"
-        fi
-    done
-}
-
 case "$action" in
     start)
-        ensure_config_files
         invoke_compose up -d
         ;;
     stop)
         invoke_compose down
-        sync_config_back
         ;;
     restart)
-        ensure_config_files
         invoke_compose down
-        sync_config_back
         invoke_compose up -d
         ;;
     status)
@@ -76,7 +56,7 @@ case "$action" in
         invoke_compose logs -f
         ;;
     setup)
-        ensure_config_files
         invoke_compose run --rm --name hermes-setup hermes setup
+        invoke_compose run --rm --name hermes-bitwarden-setup hermes secrets bitwarden setup
         ;;
 esac
