@@ -3,6 +3,8 @@
     "aliases": "aliases",
     "cssclasses": "multitext",
     "tags": "tags",
-    "Timestamp": "datetime"
+    "Timestamp": "datetime",
+    "priority": "number",
+    "status": "text"
   }
 }
