@@ -25,6 +25,19 @@ return {
         }
       })
 
+      local eslint_on_attach = vim.lsp.config.eslint.on_attach
+      vim.lsp.config('eslint', {
+        on_attach = function(client, bufnr)
+          if eslint_on_attach then
+            eslint_on_attach(client, bufnr)
+          end
+          vim.api.nvim_create_autocmd("BufWritePre", {
+            buffer = bufnr,
+            command = "LspEslintFixAll",
+          })
+        end,
+      })
+
 			vim.keymap.set("n", "K", vim.lsp.buf.hover, {})
 			vim.keymap.set("n", "gd", vim.lsp.buf.definition, {})
 			vim.keymap.set({ "n", "v" }, "<leader>ca", vim.lsp.buf.code_action, {})
@@ -39,7 +52,7 @@ return {
 			require("mason-tool-installer").setup({
 				ensure_installed = {
 					"prettierd",
-          "eslint_d",
+          "eslint-lsp",
 					"stylua",
           "black",
           "isort",
